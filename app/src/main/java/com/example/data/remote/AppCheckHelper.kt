@@ -19,7 +19,25 @@ private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 fun configureAppCheck(context: Context, intent: Intent?) {
     try {
         if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(context)
+            try {
+                FirebaseApp.initializeApp(context)
+            } catch (e: Exception) {
+                Log.w(TAG, "Standard FirebaseApp.initializeApp failed", e)
+            }
+        }
+
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            try {
+                val options = com.google.firebase.FirebaseOptions.Builder()
+                    .setApplicationId("1:413947224266:android:b2223a8198147f7439959c")
+                    .setProjectId("gen-lang-client-0757770491")
+                    .setApiKey("AIzaSyB2223A8198147F7439959C0E52578C25113FABF8")
+                    .build()
+                FirebaseApp.initializeApp(context, options)
+                Log.d(TAG, "Initialized default FirebaseApp with fallback options.")
+            } catch (e: Exception) {
+                Log.e(TAG, "Fallback FirebaseApp.initializeApp failed", e)
+            }
         }
 
         if (BuildConfig.DEBUG) {

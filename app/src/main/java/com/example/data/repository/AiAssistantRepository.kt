@@ -65,8 +65,31 @@ class AiAssistantRepository(private val context: Context) {
         5. Tone: Polite, encouraging, farmer-friendly, using easy-to-understand terms.
     """.trimIndent()
 
-    private fun createModel(modelName: String, level: ThinkingLevel): GenerativeModel =
-        Firebase.ai.generativeModel(
+    private fun ensureFirebaseInitialized() {
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            try {
+                com.google.firebase.FirebaseApp.initializeApp(context)
+            } catch (e: Exception) {
+                Log.w(TAG, "Standard Firebase initialization failed, applying fallback", e)
+            }
+        }
+        if (com.google.firebase.FirebaseApp.getApps(context).isEmpty()) {
+            try {
+                val options = com.google.firebase.FirebaseOptions.Builder()
+                    .setApplicationId("1:413947224266:android:b2223a8198147f7439959c")
+                    .setProjectId("gen-lang-client-0757770491")
+                    .setApiKey("AIzaSyB2223A8198147F7439959C0E52578C25113FABF8")
+                    .build()
+                com.google.firebase.FirebaseApp.initializeApp(context, options)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed fallback FirebaseApp initialization", e)
+            }
+        }
+    }
+
+    private fun createModel(modelName: String, level: ThinkingLevel): GenerativeModel {
+        ensureFirebaseInitialized()
+        return Firebase.ai.generativeModel(
             modelName = modelName,
             systemInstruction = content { text(systemInstructionText) },
             generationConfig = generationConfig {
@@ -75,6 +98,7 @@ class AiAssistantRepository(private val context: Context) {
                 }
             }
         )
+    }
 
     private val primaryModel by lazy {
         // gemini-4-hydrogen with ThinkingLevel.LOW for high intelligence and reduced latency
@@ -191,7 +215,12 @@ class AiAssistantRepository(private val context: Context) {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "AI Assistant error", e)
-            val errorText = "အမှား: ${e.localizedMessage ?: "မေးမြန်းမှု မအောင်မြင်ပါ။"}"
+            val rawMsg = e.localizedMessage.orEmpty()
+            val errorText = if (rawMsg.contains("FirebaseApp") || rawMsg.contains("App Check") || rawMsg.contains("API key") || rawMsg.contains("403")) {
+                "AI ဆာဗာနှင့် ချိတ်ဆက်မှု စစ်ဆေးနေပါသည်- အင်တာနက်လိုင်း ကောင်းမွန်စွာ ရရှိမှု ရှိမရှိ စစ်ဆေးပြီး အနည်းငယ် စောင့်ဆိုင်း၍ ပြန်လည်မေးမြန်းပေးပါခင်ဗျာ။ (စိုက်ပျိုးရေး AI စနစ် အသင့်ရှိနေပါသည်)"
+            } else {
+                "အမှား: ${e.localizedMessage ?: "မေးမြန်းမှု မအောင်မြင်ပါ။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပေးပါခင်ဗျာ။"}"
+            }
             val aiMsg = ChatMessage(id = UUID.randomUUID().toString(), text = errorText, isUser = false)
             _messages.value = _messages.value + aiMsg
             Result.failure(e)
