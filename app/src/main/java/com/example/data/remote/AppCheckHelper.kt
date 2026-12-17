@@ -29,9 +29,9 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         if (FirebaseApp.getApps(context).isEmpty()) {
             try {
                 val options = com.google.firebase.FirebaseOptions.Builder()
-                    .setApplicationId("1:413947224266:android:b2223a8198147f7439959c")
-                    .setProjectId("gen-lang-client-0757770491")
-                    .setApiKey("AIzaSyB2223A8198147F7439959C0E52578C25113FABF8")
+                    .setApplicationId("1:758124943152:android:8a89fa1dc77b2a28bf9af5၊")
+                    .setProjectId("pao-farm")
+                    .setApiKey("AIzaSyDnJ8Eb9Q44Mh50FtRYSLRljjXWYg0BZzo")
                     .build()
                 FirebaseApp.initializeApp(context, options)
                 Log.d(TAG, "Initialized default FirebaseApp with fallback options.")
