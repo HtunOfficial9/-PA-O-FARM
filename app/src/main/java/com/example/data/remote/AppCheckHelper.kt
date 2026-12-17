@@ -60,7 +60,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
 
            //FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
                 //DebugAppCheckProviderFactory.getInstance()
-            )
+          //  )
             Log.d(TAG, "DebugAppCheckProviderFactory installed.")
         } else {
             val resId = context.resources.getIdentifier(RECAPTCHA_SITE_KEY_RES, "string", context.packageName)
@@ -69,7 +69,7 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                 if (siteKey.isNotBlank()) {
                     //FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
                       //RecaptchaAppCheckProviderFactory.getInstance(siteKey)
-                    )
+                  //  )
                     Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.")
                 } else {
                     Log.e(TAG, "recaptcha_site_key resource string is blank.")
