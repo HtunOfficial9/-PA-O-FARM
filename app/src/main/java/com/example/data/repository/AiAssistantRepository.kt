@@ -78,7 +78,8 @@ class AiAssistantRepository(private val context: Context) {
                  val options = com.google.firebase.FirebaseOptions.Builder()
                     .setApplicationId("1:758124943152:android:8a89fa1dc77b2a28bf9af5")
                     .setProjectId("pao-farm")
-                 .setApiKey("AQ.Ab8RN6Jph67N6kiHQqnjN-TJNBFviV5WmJC7YORtqYMh0TmdmA")   
+                 .setApiKey("AIzaSyDnJ8Eb9Q44Mh50fTRYSLRljjXWYg0BZzo")
+                 
                     .build()
                     
                 com.google.firebase.FirebaseApp.initializeApp(context, options)
