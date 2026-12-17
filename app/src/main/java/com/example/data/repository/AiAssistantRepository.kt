@@ -216,11 +216,8 @@ class AiAssistantRepository(private val context: Context) {
         } catch (e: Exception) {
             Log.e(TAG, "AI Assistant error", e)
             val rawMsg = e.localizedMessage.orEmpty()
-            val errorText = if (rawMsg.contains("FirebaseApp") || rawMsg.contains("App Check") || rawMsg.contains("API key") || rawMsg.contains("403")) {
-                "AI ဆာဗာနှင့် ချိတ်ဆက်မှု စစ်ဆေးနေပါသည်- အင်တာနက်လိုင်း ကောင်းမွန်စွာ ရရှိမှု ရှိမရှိ စစ်ဆေးပြီး အနည်းငယ် စောင့်ဆိုင်း၍ ပြန်လည်မေးမြန်းပေးပါခင်ဗျာ။ (စိုက်ပျိုးရေး AI စနစ် အသင့်ရှိနေပါသည်)"
-            } else {
-                "အမှား: ${e.localizedMessage ?: "မေးမြန်းမှု မအောင်မြင်ပါ။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားပေးပါခင်ဗျာ။"}"
-            }
+                        val errorText = "အမှား: ${e.message ?: e::class.simpleName}"
+            
             val aiMsg = ChatMessage(id = UUID.randomUUID().toString(), text = errorText, isUser = false)
             _messages.value = _messages.value + aiMsg
             Result.failure(e)
