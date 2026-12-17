@@ -1,4 +1,4 @@
-name: Build Android APK
+name: PA.O FARM Android APK
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ "main", "master" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -46,15 +49,15 @@ jobs:
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PA-O-FARM-Debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: PA-O-FARM-APK
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/debug/*.apk
           tag_name: v1.0.0
           name: PA.O FARM Release v1.0.0
           body: |
@@ -62,6 +65,7 @@ jobs:
             - Includes Myanmar & Pa-O language support
             - Crop Guides & Market Prices
             - Farm Records & Plant Health Diagnostic
+            - Precision Agriculture UI & Dark/Light Mode
           draft: false
           prerelease: false
         env:
