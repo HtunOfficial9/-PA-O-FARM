@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.admin == true;
+    }
+
+    // users/{uid}
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId);
+    }
+
+    // crops/{cropId}
+    match /crops/{cropId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // market_prices/{priceId}
+    match /market_prices/{priceId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.data.verified == false && request.resource.data.submittedBy == request.auth.uid;
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.submittedBy == request.auth.uid && resource.data.verified == false);
+    }
+
+    // farm_records/{recordId}
+    match /farm_records/{recordId} {
+      allow read: if isAuthenticated() && resource.data.ownerUid == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if isAuthenticated() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // community_posts/{postId}
+    match /community_posts/{postId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.data.authorUid == request.auth.uid;
+      allow update, delete: if isAuthenticated() && (resource.data.authorUid == request.auth.uid || isAdmin());
+    }
+
+    // announcements/{announcementId}
+    match /announcements/{announcementId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}
