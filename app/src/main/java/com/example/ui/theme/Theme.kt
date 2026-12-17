@@ -1,11 +1,38 @@
 package com.example.ui.theme
 
+import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+
+enum class AppThemeMode(val titleMy: String, val titlePao: String, val titleEn: String) {
+    SYSTEM("စနစ်ပုံသေ", "စနစ်မူသေ", "System Default"),
+    LIGHT("အလင်း (Light)", "အရောင်ꩪဗွာ", "Light"),
+    DARK("အမှောင် (Dark)", "အရောင်ꩪဖြေင်း", "Dark")
+}
+
+object ThemePreference {
+    private const val PREFS_NAME = "pao_farm_settings"
+    private const val KEY_THEME = "app_theme_mode"
+
+    fun getThemeMode(context: Context): AppThemeMode {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val name = prefs.getString(KEY_THEME, AppThemeMode.SYSTEM.name) ?: AppThemeMode.SYSTEM.name
+        return try {
+            AppThemeMode.valueOf(name)
+        } catch (e: Exception) {
+            AppThemeMode.SYSTEM
+        }
+    }
+
+    fun setThemeMode(context: Context, mode: AppThemeMode) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_THEME, mode.name).apply()
+    }
+}
 
 private val DarkColorScheme = darkColorScheme(
     primary = ForestGreenDark,
@@ -47,7 +74,12 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun PaoFarmTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    darkTheme: Boolean = when (themeMode) {
+        AppThemeMode.SYSTEM -> isSystemInDarkTheme()
+        AppThemeMode.LIGHT -> false
+        AppThemeMode.DARK -> true
+    },
     content: @Composable () -> Unit
 ) {
     // Keep custom brand colors prominent for PA.O FARM

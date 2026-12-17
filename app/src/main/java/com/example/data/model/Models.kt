@@ -99,3 +99,19 @@ data class PlantHealthAnalysis(
     val organicPreventions: List<String> = emptyList(),
     val isSevere: Boolean = false
 )
+
+data class ChatMessage(
+    val id: String = "",
+    val text: String = "",
+    val isUser: Boolean = false,
+    val imageBase64: String? = null,
+    val timestamp: Long = System.currentTimeMillis()
+)
+
+data class AiChatSession(
+    val id: String = "",
+    val userId: String = "",
+    val title: String = "",
+    val lastMessage: String = "",
+    val updatedAt: Long = System.currentTimeMillis()
+)

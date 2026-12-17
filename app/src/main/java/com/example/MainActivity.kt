@@ -7,12 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.example.data.remote.configureAppCheck
+import com.example.data.repository.AiAssistantRepository
 import com.example.data.repository.AuthRepository
 import com.example.data.repository.CommunityRepository
 import com.example.data.repository.CropRepository
 import com.example.data.repository.FarmRepository
 import com.example.data.repository.MarketRepository
 import com.example.data.repository.PlantHealthRepository
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.example.ui.screens.MainScreen
 import com.example.ui.theme.PaoFarmTheme
 
@@ -24,9 +30,14 @@ class MainActivity : ComponentActivity() {
     private lateinit var farmRepository: FarmRepository
     private lateinit var communityRepository: CommunityRepository
     private lateinit var plantHealthRepository: PlantHealthRepository
+    private lateinit var aiAssistantRepository: AiAssistantRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        // STEP 1: Configure App Check with launch intent before any UI or Firebase operations
+        configureAppCheck(this, intent)
+
         enableEdgeToEdge()
 
         // Initialize production repositories with clean dependency architecture
@@ -36,9 +47,14 @@ class MainActivity : ComponentActivity() {
         farmRepository = FarmRepository(applicationContext)
         communityRepository = CommunityRepository(applicationContext)
         plantHealthRepository = PlantHealthRepository(applicationContext)
+        aiAssistantRepository = AiAssistantRepository(applicationContext)
 
         setContent {
-            PaoFarmTheme {
+            var currentThemeMode by remember {
+                mutableStateOf(com.example.ui.theme.ThemePreference.getThemeMode(applicationContext))
+            }
+
+            PaoFarmTheme(themeMode = currentThemeMode) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     MainScreen(
                         authRepo = authRepository,
@@ -46,7 +62,13 @@ class MainActivity : ComponentActivity() {
                         marketRepo = marketRepository,
                         farmRepo = farmRepository,
                         communityRepo = communityRepository,
-                        healthRepo = plantHealthRepository
+                        healthRepo = plantHealthRepository,
+                        aiRepo = aiAssistantRepository,
+                        currentThemeMode = currentThemeMode,
+                        onThemeChange = { newMode ->
+                            currentThemeMode = newMode
+                            com.example.ui.theme.ThemePreference.setThemeMode(applicationContext, newMode)
+                        }
                     )
                 }
             }

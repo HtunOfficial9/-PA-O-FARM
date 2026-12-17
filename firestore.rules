@@ -23,6 +23,11 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isAuthenticated();
       allow write: if isOwner(userId);
+
+      // AI assistant chat history
+      match /ai_chats/{chatId=**} {
+        allow read, write: if isOwner(userId);
+      }
     }
 
     // crops/{cropId}

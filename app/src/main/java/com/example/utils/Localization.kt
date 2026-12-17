@@ -125,4 +125,29 @@ object AppStrings {
     val success get() = t("အောင်မြင်ပါသည်", "အောင်ႏမျင်ႏဒျာႏ")
     val error get() = t("မှားယွင်းမှုရှိပါသည်", "မာꩪယွင်ꩪအဝ်ႏ")
     val adminPanel get() = t("စီမံခန့်ခွဲသူ ဧရိယာ", "စီႏမံႏခန့်ခွဲသား ဧရိယာႏ")
+
+    // Precision Agriculture & Welcome UI
+    val getStarted get() = "Get Started >>>"
+    val getStartedBurmese get() = "စတင်အသုံးပြုမည် >>>"
+    val welcomeHeadline1 get() = "Your farm"
+    val welcomeHeadline2 get() = "elevated to the"
+    val welcomeHeadline3 get() = "next level!"
+    val welcomeTagline get() = "Smart agricultural solutions for those who pursue excellence."
+    val welcomeGreeting get() = t(
+        "ပအိုဝ်းဒေသနှင့် ရှမ်းတောင်တန်း တောင်သူဦးကြီးများအတွက် ခေတ်မီစမတ်စိုက်ပျိုးရေး နည်းပညာလက်ထောက်မှ နွေးထွေးစွာ ကြိုဆိုပါသည်",
+        "ပအိုဝ်ႏဒေႏသတောမ်ႏ ဖြဝ်ꩪကောင်ရွေꩪ လုဲင်းသားသီးတာႏ စမတ်စိုက်ပျိုးရေး အကူအညီႏ အွဉ်ႏလုမ်းလုမ်း ကြိုဆိုဩ"
+    )
+    val farmOverview get() = t("Farm Overview", "ခြံခြုံငုံသုံးသပ်ချက်")
+    val activeFields get() = t("Active Fields", "လက်ရှိစိုက်ကွင်းများ")
+    val fieldHealthIndex get() = t("Field Health Index", "စိုက်ခင်းကျန်းမာရေးညွှန်းကိန်း")
+    val recentActivity get() = t("Recent Activity", "လတ်တလော စိုက်ခင်းလှုပ်ရှားမှုများ")
+    val totalArea get() = t("Total Area", "စုစုပေါင်းဧရိယာ")
+    val activeCropsCount get() = t("Crops", "စိုက်ပျိုးသီးနှံ")
+    val activeCropsSubtitle get() = t("Active crops", "လက်ရှိစိုက်ပျိုးဆဲ")
+    val fieldHealthLabel get() = t("Field Health", "စိုက်ခင်းကျန်းမာရေး")
+    val estimatedYieldLabel get() = t("Estimated Yield", "ခန့်မှန်းအထွက်နှုန်း")
+    val overviewTab get() = t("Overview", "ခြုံငုံသုံးသပ်ချက်")
+    val irrigationTab get() = t("Irrigation", "ရေသွင်းခြင်း")
+    val scoutingTab get() = t("Scouting", "ကွင်းဆင်းစစ်ဆေး")
+    val taskTab get() = t("Task", "လုပ်ငန်းစဉ်")
 }
